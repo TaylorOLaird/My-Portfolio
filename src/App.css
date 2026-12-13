@@ -174,3 +174,310 @@
     font-size: 40px;
   }
 }
+
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 400px) minmax(0, 420px);
+  gap: clamp(48px, 17vw, 240px);
+  align-items: center;
+  justify-content: center;
+
+  .portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    /*
+     * portrait-mask.svg is a blurred rounded rectangle: rx sets the corner radius
+     * and stdDeviation sets how wide the fade is. The gradient finishes off the top
+     * edge, where the fade is kept short so it doesn't reach the face.
+     */
+    mask-image: url('./assets/portrait-mask.svg'), linear-gradient(transparent, #000 10%);
+    mask-size: 100% 100%;
+    mask-composite: intersect;
+  }
+
+  .bio {
+    text-align: left;
+    line-height: 1.8;
+
+    p + p {
+      margin-top: 1em;
+    }
+  }
+
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 400px);
+    gap: 32px;
+  }
+}
+
+.timeline {
+  --line-x: 50%;
+  position: relative;
+  max-width: 1000px;
+  margin: 48px auto 0;
+  padding: 64px 0;
+
+  ol {
+    display: grid;
+    gap: 64px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The vertical line. */
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--line-x);
+    width: 2px;
+    background: #2e6f40;
+    transform: translateX(-50%);
+  }
+
+  @media (max-width: 700px) {
+    --line-x: 10px;
+
+    ol {
+      gap: 40px;
+    }
+  }
+}
+
+.timeline-item {
+  position: relative;
+
+  .project-card {
+    box-sizing: border-box;
+    width: calc(50% - 48px);
+  }
+
+  &:nth-child(even) .project-card {
+    margin-left: auto;
+  }
+
+  @media (max-width: 700px) {
+    .project-card,
+    &:nth-child(even) .project-card {
+      width: auto;
+      margin-left: 40px;
+    }
+  }
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 50%;
+  left: var(--line-x);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #2e6f40;
+  transform: translate(-50%, -50%);
+
+  &.start {
+    top: 0;
+  }
+
+  &.end {
+    top: 100%;
+  }
+
+  /* Two rings that expand and fade when the dot is centered, like the button. */
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid #2e6f40;
+    border-radius: 50%;
+  }
+
+  &.is-centered::before,
+  &.is-centered::after {
+    border-color: transparent;
+    filter: blur(1px);
+    transform: scale(4.5);
+    transition:
+      transform 800ms ease,
+      border-color 700ms ease;
+  }
+
+  &.is-centered::after {
+    transition-delay: 150ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.project-card {
+  padding: 20px;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+  background: rgba(40, 40, 40, 0.8);
+  text-align: left;
+
+  .project-image {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    background: #333;
+    color: #aaa;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 500;
+  }
+}
+
+/* Less empty space here, to leave more room for the photos. */
+#photography {
+  padding-top: 40px;
+  padding-bottom: 0;
+}
+
+.photo-carousel {
+  --gap: 24px;
+  /* Span the whole window, past the section's side padding. */
+  margin: 0 -20px;
+  /* Fade out at both sides. */
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+
+  a {
+    position: relative;
+    isolation: isolate;
+    display: block;
+
+    /* Two outlines that expand and fade on hover, like the button. */
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border: 3px solid #2e6f40;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      /* Keep the larger photo and its pulse above the neighboring photos. */
+      z-index: 1;
+
+      img {
+        transform: scale(1.06);
+      }
+
+      &::before,
+      &::after {
+        border-color: transparent;
+        filter: blur(2px);
+        transform: scale(1.2);
+        transition:
+          transform 800ms ease,
+          border-color 700ms ease;
+      }
+
+      &::after {
+        transition-delay: 150ms;
+      }
+    }
+  }
+
+  img {
+    display: block;
+    width: auto;
+    /* Raise or lower 42vh to resize the photos. 75vw keeps them from overfilling phones. */
+    height: clamp(180px, min(42vh, 75vw), 560px);
+    border-radius: 3px;
+    transition: transform 0.3s ease;
+  }
+
+  @media (max-width: 700px) {
+    --gap: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    img {
+      transition: none;
+    }
+
+    a::before,
+    a::after {
+      display: none;
+    }
+  }
+}
+
+.photo-row {
+  position: relative;
+  /* Room for a photo's pulse, which would otherwise be cut off. */
+  padding: 40px 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  /* Scrollable, but without a visible scrollbar. */
+  scrollbar-width: none;
+  user-select: none;
+  /* The rows' padding overlaps, so only the photos themselves react to the mouse. */
+  pointer-events: none;
+
+  & + & {
+    margin-top: calc(var(--gap) - 80px);
+
+    .photo-track {
+      animation-direction: reverse;
+    }
+  }
+
+  /* Hold still while someone is looking at a photo. */
+  &:hover,
+  &:has(:focus-visible) {
+    z-index: 1;
+
+    .photo-track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+.photo-track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Time for one full loop. Higher is slower. */
+  animation: carousel-scroll 150s linear infinite;
+
+  li {
+    padding-right: var(--gap);
+    pointer-events: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Moves by exactly one of the four copies, so the loop is seamless. */
+@keyframes carousel-scroll {
+  to {
+    transform: translateX(-25%);
+  }
+}

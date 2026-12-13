@@ -1,5 +1,8 @@
+import portrait from './assets/TaylorLaird-web.jpg'
 import ConnectingDots from './ConnectingDots'
 import Header from './Header'
+import PhotoGallery from './PhotoGallery'
+import ProjectTimeline from './ProjectTimeline'
 import './App.css'
 
 function App() {
@@ -25,18 +28,31 @@ function App() {
 
       <section className="page-section" id="about">
         <h2>About</h2>
-        <p>About me coming soon.</p>
+        <div className="about-content">
+          <img
+            className="portrait"
+            src={portrait}
+            width="800"
+            height="1200"
+            alt="Taylor Laird smiling in front of a bookshelf"
+          />
+          <div className="bio">
+            {/* Replace this placeholder with your bio. Use one <p> per paragraph. */}
+            {/* <p>I'm an XR Graduate Researcher.</p> */}
+            <p>PhD researcher specializing in XR interaction, embodied AI, and mixed-reality systems. Experienced in designing and deploying locomotion techniques, digital twins, and intelligent interfaces used in user studies, industry collaborations, and large-scale demonstrations.</p>
+          </div>
+        </div>
       </section>
 
       <section className="page-section" id="projects">
         <h2>Projects</h2>
-        <p>Projects coming soon.</p>
+        <ProjectTimeline />
       </section>
 
-      {/* Keep this section last. Floating photos will go in here. */}
+      {/* Keep this section last so its header link goes to the bottom of the page. */}
       <section className="page-section" id="photography">
         <h2>Photography</h2>
-        <p>Photos coming soon.</p>
+        <PhotoGallery />
       </section>
     </>
   )

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500" preserveAspectRatio="none">
+  <filter id="soften" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="20" />
+  </filter>
+  <rect x="44" y="14" width="312" height="442" rx="100" filter="url(#soften)" />
+</svg>
