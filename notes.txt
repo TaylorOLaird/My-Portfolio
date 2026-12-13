@@ -1,0 +1,4 @@
+color pallete
+#293F14 Black Forest
+#4E5166 charcoal
+#2E6F40 forest green
