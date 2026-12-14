@@ -19,7 +19,7 @@ function App() {
           <h1>
             Hello, I'm <span>Taylor Laird</span>.
           </h1>
-          <p>I'm an XR Graduate Researcher.</p>
+          <p>An XR Researcher.</p>
           <a href="#about">View my work ↓</a>
         </div>
       </section>
@@ -44,8 +44,8 @@ function App() {
         </div>
       </section>
 
-      <section className="page-section" id="projects">
-        <h2>Projects</h2>
+      <section className="page-section" id="work">
+        <h2>Work</h2>
         <ProjectTimeline />
       </section>
 
