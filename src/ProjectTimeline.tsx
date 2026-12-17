@@ -1,7 +1,11 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import project01 from './assets/project01.png'
-import project02 from './assets/project02.png'
+// import project02 from './assets/project02.png'
 import treadmills from './assets/treadmills.png'
+import seePicture from './assets/SEEPicture.png'
+import spaceFlorida from './assets/SpaceFlorida.png'
+import bim from './assets/BIM.png'
+import dtExample from './assets/DTExample.png'
 
 // Use the image file's real width and height so the page doesn't jump while it loads.
 type CardImage = { src: string; width: number; height: number; alt: string }
@@ -26,6 +30,7 @@ type Experience = {
 type Section = {
   title: string
   side: 'left' | 'right' // which way the heading's line extends
+  startRight?: boolean // put the first project on the right instead of the left
   projects: (Project | Experience)[]
 }
 
@@ -33,15 +38,16 @@ type Section = {
 const SECTIONS: Section[] = [
   {
     title: 'Publications',
-    side: 'right',
+    side: 'left',
     projects: [
-      { title: '"Turn That On": Evaluation of Wearable Intelligent Agents for Smart Home Environments', description: 'Submitted. Taylor Laird, Delroy Jordan, Gerd Bruder, Carolina Cruz-Neira, and Dirk Reiners. Novel Spatial User Interfaces for Smart Home Environments Based on Large Language Models and Wearable Smart Glasses. 2027.', image: { src: project02, width: 1236, height: 507, alt: 'Smart home test room with a fan, lamps and a TV labeled as IoT devices, beside a participant in Ray-Ban smart glasses asking, "Can you turn that on?"' } },
+      // { title: '"Turn That On": Evaluation of Wearable Intelligent Agents for Smart Home Environments', description: 'Submitted. Taylor Laird, Delroy Jordan, Gerd Bruder, Carolina Cruz-Neira, and Dirk Reiners. Novel Spatial User Interfaces for Smart Home Environments Based on Large Language Models and Wearable Smart Glasses. 2027.', image: { src: project02, width: 1236, height: 507, alt: 'Smart home test room with a fan, lamps and a TV labeled as IoT devices, beside a participant in Ray-Ban smart glasses asking, "Can you turn that on?"' } },
       { title: 'You Have Arrived... Kind of: Investigating the Limits of Undetectable Destination Displacement During Teleportation', description: 'Published: ACM VRST 2025. Taylor Laird, Jasmine Joyce DeGuzman, Gerd Bruder, Carolina Cruz-Neira, and Dirk Reiners. 2025. You Have Arrived... Kind of: Investigating the Limits of Undetectable Destination Displacement During Teleportation. In 31st ACM Symposium on Virtual Reality Software and Technology (VRST ’25), November 12–14, 2025, Montreal, QC, Canada. ACM, New York, NY, USA, 11 pages.', link: 'https://doi.org/10.1145/3756884.3766040', image: { src: project01, width: 1075, height: 772, alt: 'Six VR screenshots of a city street showing the teleport origin and target, the displacement directions, and examples of forward, left and rotated displacement' } },
     ],
   },
   {
     title: 'Academic Experience',
-    side: 'left',
+    side: 'right',
+    startRight: true,
     projects: [
       {
         title: 'Virtual and Augmented Reality Lab, University of Central Florida',
@@ -72,6 +78,7 @@ const SECTIONS: Section[] = [
   {
     title: 'Projects',
     side: 'right',
+    startRight: true,
     projects: [
       {
         title: 'Treadmill Locomotion Research: VAR Lab',
@@ -103,6 +110,7 @@ const SECTIONS: Section[] = [
         role: 'Lead Graduate Researcher & Developer',
         location: 'Orlando, USA',
         dates: 'Dec 2023 – Jan 2026',
+        image: { src: dtExample, width: 1736, height: 747, alt: 'Digital twin simulation of a manufacturing line, with conveyor belts carrying parts between processing stations' },
         points: [
           'Led R&D for a multiscale digital twin integrating discrete-event simulation and machine-level modeling to support production optimization.',
           'Built simulation and visualization pipelines analyzing workflows, machine utilization, and capacity planning.',
@@ -115,6 +123,7 @@ const SECTIONS: Section[] = [
         role: 'XR Developer',
         location: 'Orlando, USA',
         dates: 'Aug 2025 – Dec 2025',
+        image: { src: bim, width: 1291, height: 877, alt: "White architectural scale model of UCF's PIXEL building on Mini Blvd, displayed on a table beside a PIXEL brochure" },
         points: [
           'Developed an immersive architectural visualization system for reviewing Building Information Modeling (BIM) data and Revit architectural designs within our in house vDen, a multi-wall virtual reality environment.',
           'Implemented real-time fly-through and inspection capabilities to support design review, stakeholder walkthroughs, and evaluation of future UCF construction projects at full scale.',
@@ -127,6 +136,7 @@ const SECTIONS: Section[] = [
         role: 'XR Developer',
         location: 'Orlando, USA',
         dates: 'Jun 2025 – Apr 2026',
+        image: { src: spaceFlorida, width: 1700, height: 907, alt: 'Title screen of the Space Florida Launch and Landing Facilities Tour, presented by the VAR Lab' },
         points: [
           'Developing an immersive 360° virtual reality experience that enables stakeholders to explore key locations across Kennedy Space Center through integrated panoramic imagery, video content, and interactive spatial interfaces.',
           'Designed and implemented interaction techniques to support intuitive navigation, information retrieval, and situated learning within a large-scale real-world environment.',
@@ -138,6 +148,7 @@ const SECTIONS: Section[] = [
         role: 'Project Lead & Developer',
         location: 'Orlando, USA',
         dates: 'Aug 2021 – Apr 2022',
+        image: { src: seePicture, width: 661, height: 566, alt: "Maps of the Moon's south and north poles, with the caption noting SEE's 2021 mission moving its simulation to the south pole under NASA's Artemis plan" },
         points: [
           "Led an eight-month UCF research and development effort supporting NASA's Simulation Exploration Experience, coordinating a multi-institution collaboration investigating astronaut survivability and autonomous operations near the South Pole-Aitken basin.",
           "Developed and ran autonomous rover simulations to evaluate lunar regolith 3D-printed structures—including communication towers and protective barriers—within a digital twin environment modeled after NASA's Artemis architecture.",
@@ -222,13 +233,13 @@ function ExperienceCard({ title, role, location, dates, points, image }: Experie
 export default function ProjectTimeline() {
   return (
     <div className="timeline">
-      {SECTIONS.map(({ title, side, projects }) => (
+      {SECTIONS.map(({ title, side, startRight, projects }) => (
         <Fragment key={title}>
           <div className={`timeline-heading ${side}`}>
             <h3>{title}</h3>
             <TimelineDot />
           </div>
-          <ol>
+          <ol className={startRight ? 'start-right' : undefined}>
             {projects.map((project) => (
               <li key={project.title} className="timeline-item">
                 <TimelineDot />

@@ -306,13 +306,19 @@
     width: calc(50% - 48px);
   }
 
-  &:nth-child(even) .project-card {
+  &:nth-child(even) .project-card,
+  .start-right > &:nth-child(odd) .project-card {
     margin-left: auto;
+  }
+
+  .start-right > &:nth-child(even) .project-card {
+    margin-left: 0;
   }
 
   @media (max-width: 700px) {
     .project-card,
-    &:nth-child(even) .project-card {
+    &:nth-child(even) .project-card,
+    .start-right > &:nth-child(n) .project-card {
       width: auto;
       margin-left: 40px;
     }

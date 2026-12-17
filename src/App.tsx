@@ -39,7 +39,7 @@ function App() {
           <div className="bio">
             {/* Replace this placeholder with your bio. Use one <p> per paragraph. */}
             {/* <p>I'm an XR Graduate Researcher.</p> */}
-            <p>PhD researcher specializing in XR interaction, embodied AI, and mixed-reality systems. Experienced in designing and deploying locomotion techniques, digital twins, and intelligent interfaces used in user studies, industry collaborations, and large-scale demonstrations.</p>
+            <p>I'm a PhD researcher specializing in XR interaction, embodied AI, and mixed-reality systems. Experienced in designing and deploying locomotion techniques, digital twins, and intelligent interfaces used in user studies, industry collaborations, and large-scale demonstrations.</p>
           </div>
         </div>
       </section>

@@ -8,8 +8,8 @@ const IMAGES = import.meta.glob<string>('./assets/photography/web/*.jpg', {
   import: 'default',
 })
 
-// Replace each photo's `link` with the Instagram post it's from.
-const PLACEHOLDER_LINK = 'https://www.instagram.com/'
+// Where the photos link to. To send one to its own post instead, change that photo's `link`.
+const INSTAGRAM_PROFILE = 'https://www.instagram.com/taylor_with_a_t'
 
 type Photo = {
   file: string
@@ -20,21 +20,21 @@ type Photo = {
 
 // The first half goes in the top row and the rest in the bottom row.
 const PHOTOS: Photo[] = [
-  { file: 'SeattleGrunge-3', shape: 'wide', alt: 'Seattle waterfront with the Great Wheel and the Space Needle', link: PLACEHOLDER_LINK },
-  { file: 'BehindBars-3', shape: 'tall', alt: 'Ferry at a dock seen through a chain-link fence', link: PLACEHOLDER_LINK },
-  { file: 'Seattle-3', shape: 'wide', alt: 'Public Market Center sign lit up at dusk', link: PLACEHOLDER_LINK },
-  { file: 'BehindBars-1', shape: 'tall', alt: 'Empty train tracks under heavy clouds, seen through bars', link: PLACEHOLDER_LINK },
-  { file: 'Forgotten', shape: 'tall', alt: 'Bicycle locked to a tree, framed by a metal post', link: PLACEHOLDER_LINK },
-  { file: 'NatureAndBuilding-2', shape: 'wide', alt: 'Cobbled path beside an ivy-covered brick building', link: PLACEHOLDER_LINK },
-  { file: 'Seattle-2', shape: 'tall', alt: 'Looking straight up between tall buildings', link: PLACEHOLDER_LINK },
-  { file: 'Seattle-1', shape: 'wide', alt: 'Row of bare trees with the Space Needle behind them', link: PLACEHOLDER_LINK },
-  { file: 'SeattleGrunge-1', shape: 'wide', alt: 'Street leading to the Public Market sign at night', link: PLACEHOLDER_LINK },
-  { file: 'UPFPOW-1', shape: 'tall', alt: 'Curved building against a clear sky', link: PLACEHOLDER_LINK },
-  { file: 'NatureAndBuilding-3', shape: 'wide', alt: 'Corner of an ivy-covered building against the sky', link: PLACEHOLDER_LINK },
-  { file: 'UPFPOW-3', shape: 'tall', alt: 'Light pole rising above a modern building', link: PLACEHOLDER_LINK },
-  { file: 'SkyBehindPole', shape: 'wide', alt: 'Concrete overhang and pole against bright clouds', link: PLACEHOLDER_LINK },
-  { file: 'SkyBehindLightPole', shape: 'wide', alt: 'Street light standing over a highway overpass', link: PLACEHOLDER_LINK },
-  { file: 'SkyBehindComsPole', shape: 'wide', alt: 'Utility pole beneath scattered clouds', link: PLACEHOLDER_LINK },
+  { file: 'SeattleGrunge-3', shape: 'wide', alt: 'Seattle waterfront with the Great Wheel and the Space Needle', link: INSTAGRAM_PROFILE },
+  { file: 'BehindBars-3', shape: 'tall', alt: 'Ferry at a dock seen through a chain-link fence', link: INSTAGRAM_PROFILE },
+  { file: 'Seattle-3', shape: 'wide', alt: 'Public Market Center sign lit up at dusk', link: INSTAGRAM_PROFILE },
+  { file: 'BehindBars-1', shape: 'tall', alt: 'Empty train tracks under heavy clouds, seen through bars', link: INSTAGRAM_PROFILE },
+  { file: 'Forgotten', shape: 'tall', alt: 'Bicycle locked to a tree, framed by a metal post', link: INSTAGRAM_PROFILE },
+  { file: 'NatureAndBuilding-2', shape: 'wide', alt: 'Cobbled path beside an ivy-covered brick building', link: INSTAGRAM_PROFILE },
+  { file: 'Seattle-2', shape: 'tall', alt: 'Looking straight up between tall buildings', link: INSTAGRAM_PROFILE },
+  { file: 'Seattle-1', shape: 'wide', alt: 'Row of bare trees with the Space Needle behind them', link: INSTAGRAM_PROFILE },
+  { file: 'SeattleGrunge-1', shape: 'wide', alt: 'Street leading to the Public Market sign at night', link: INSTAGRAM_PROFILE },
+  { file: 'UPFPOW-1', shape: 'tall', alt: 'Curved building against a clear sky', link: INSTAGRAM_PROFILE },
+  { file: 'NatureAndBuilding-3', shape: 'wide', alt: 'Corner of an ivy-covered building against the sky', link: INSTAGRAM_PROFILE },
+  { file: 'UPFPOW-3', shape: 'tall', alt: 'Light pole rising above a modern building', link: INSTAGRAM_PROFILE },
+  { file: 'SkyBehindPole', shape: 'wide', alt: 'Concrete overhang and pole against bright clouds', link: INSTAGRAM_PROFILE },
+  { file: 'SkyBehindLightPole', shape: 'wide', alt: 'Street light standing over a highway overpass', link: INSTAGRAM_PROFILE },
+  { file: 'SkyBehindComsPole', shape: 'wide', alt: 'Utility pole beneath scattered clouds', link: INSTAGRAM_PROFILE },
 ]
 
 const MIDDLE = Math.ceil(PHOTOS.length / 2)
