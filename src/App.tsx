@@ -84,6 +84,9 @@ function App() {
       {/* Keep this section last so its header link goes to the bottom of the page. */}
       <section className="page-section" id="photography">
         <h2>Photography</h2>
+        <p className="section-subtext">
+          In what little free time I do have, I enjoy getting out and exploring with a camera.
+        </p>
         <PhotoGallery />
       </section>
     </>

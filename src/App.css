@@ -173,6 +173,14 @@
     color: inherit;
     font-size: 40px;
   }
+
+  .section-subtext {
+    max-width: 640px;
+    margin: -8px auto 40px;
+    font-size: 18px;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
 }
 
 .about-content {
